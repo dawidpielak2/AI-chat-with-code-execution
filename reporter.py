@@ -1,6 +1,11 @@
 import ollama
+import os
 import logging
-from config import MODEL_NAME, MAX_TEXT_READ_SIZE
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path="config.env")
+MODEL_NAME = os.getenv("MODEL_NAME")
+MAX_TEXT_READ_SIZE = os.getenv("MAX_TEXT_READ_SIZE")
 
 logger = logging.getLogger("AgenticSandbox")
 

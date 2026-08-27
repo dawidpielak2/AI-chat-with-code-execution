@@ -1,12 +1,16 @@
 import ollama
+import os
 import logging
 from code_agent import solve_with_retry
 from reporter import synthesize
-from config import MODEL_NAME
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path="config.env")
+MODEL_NAME = os.getenv("MODEL_NAME")
 
 logger = logging.getLogger("AgenticSandbox")
 
-def orchestrator(chat_history, quarantine_dir=None, current_file=None):
+def orchestrator(chat_history, usr_file_dir=None, current_file=None):
     """Determines the execution path based on intent and file size constraints."""
     
     latest_task = chat_history[-1]['content']
@@ -32,7 +36,7 @@ def orchestrator(chat_history, quarantine_dir=None, current_file=None):
         
         if "CODE" in decision:
             logger.info("Routing: Task -> Code Agent -> Broker -> Reporter")
-            raw_execution_output = solve_with_retry(chat_history, quarantine_dir)
+            raw_execution_output = solve_with_retry(chat_history, usr_file_dir)
             return synthesize(chat_history, raw_output=raw_execution_output, used_code=True, current_file=current_file)
             
         else:

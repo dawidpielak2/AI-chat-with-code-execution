@@ -1,11 +1,15 @@
 import ollama
 import logging
+import os
 from broker import run_code_safely
-from config import MODEL_NAME
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path="config.env")
+MODEL_NAME = os.getenv("MODEL_NAME")
 
 logger = logging.getLogger("AgenticSandbox")
 
-def solve_with_retry(chat_history, quarantine_dir=None, max_retries=3):
+def solve_with_retry(chat_history, usr_file_dir=None, max_retries=3):
     """Writes code, runs it, and repeats if there is an error."""
     current_error_context = ""
     
@@ -34,7 +38,7 @@ def solve_with_retry(chat_history, quarantine_dir=None, max_retries=3):
             response = ollama.chat(model=MODEL_NAME, messages=messages)
             clean_code = response['message']['content'].strip().replace("```python", "").replace("```", "").strip()
             
-            result = run_code_safely(clean_code, mount_dir=quarantine_dir)
+            result = run_code_safely(clean_code, mount_dir=usr_file_dir)
             
             if any(err in result for err in ["Security Constraint Violated", "Error:", "SyntaxError", "Exception", "Traceback"]):
                 logger.warning(f"Execution failed: {result}")

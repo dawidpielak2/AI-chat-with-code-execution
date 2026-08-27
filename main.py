@@ -8,7 +8,7 @@ import models
 from database import get_db
 
 from router import orchestrator
-from file_manager import QUARANTINE_DIR, process_uploaded_file
+from file_manager import USR_FILE_DIR, process_uploaded_file
 
 app = FastAPI(title="Guardian AI - Backend API")
 
@@ -89,7 +89,7 @@ def send_message(chat_id: int, request: MessageRequest, db: Session = Depends(ge
             'size': db_file.file_size
         }
 
-    final_output = orchestrator(chat_history, QUARANTINE_DIR, current_file)
+    final_output = orchestrator(chat_history, USR_FILE_DIR, current_file)
 
     ai_msg = models.Message(conversation_id=chat_id, role="assistant", content=final_output)
     db.add(ai_msg)

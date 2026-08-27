@@ -1,8 +1,13 @@
-FROM python:3.10-alpine
+FROM python:3.14-slim
 
-RUN adduser -D sandboxuser
-WORKDIR /home/sandboxuser
-USER sandboxuser
+WORKDIR /app
 
-ENTRYPOINT ["python", "-c"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
+COPY . .
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+##moze byc zle 

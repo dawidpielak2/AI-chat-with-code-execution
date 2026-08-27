@@ -3,18 +3,20 @@ import shutil
 import tempfile
 import atexit
 import logging
-from config import MAX_TEXT_READ_SIZE
+from dotenv import load_dotenv
 
-# Create the hidden quarantine folder when the module loads
-QUARANTINE_DIR = tempfile.mkdtemp(prefix="ai_sandbox_data_")
+load_dotenv(dotenv_path="config.env")
+MAX_TEXT_READ_SIZE = os.getenv("MAX_TEXT_READ_SIZE")
+
+USR_FILE_DIR = tempfile.mkdtemp(prefix="ai_sandbox_data_")
+max_file_preview = int(os.getenv("MAX_FILE_PREVIEW", 500))
 
 def cleanup_quarantine():
     """Removes the quarantine directory and isolated files when the program stops."""
-    if os.path.exists(QUARANTINE_DIR):
-        shutil.rmtree(QUARANTINE_DIR)
-        logging.info(f"Quarantine directory removed: {QUARANTINE_DIR}")
+    if os.path.exists(USR_FILE_DIR):
+        shutil.rmtree(USR_FILE_DIR)
+        logging.info(f"Quarantine directory removed: {USR_FILE_DIR}")
 
-# Register the cleanup function to trigger on exit or crash
 atexit.register(cleanup_quarantine)
 
 def process_uploaded_file(filepath):
@@ -29,19 +31,16 @@ def process_uploaded_file(filepath):
         return {"error": "Only .txt files are supported."}
 
     filename = os.path.basename(filepath)
-    safe_path = os.path.join(QUARANTINE_DIR, filename)
+    safe_path = os.path.join(USR_FILE_DIR, filename)
     
-    # Copy the file to the quarantine folder
     shutil.copy2(filepath, safe_path)
     file_size = os.path.getsize(safe_path)
     
-    # Check if the file is small enough for the model to read directly
     is_large = file_size > MAX_TEXT_READ_SIZE
     size_label = "LARGE (Requires CODE Agent to analyze)" if is_large else "SMALL (Reporter can read directly)"
-    
-    # Generate a preview of the text
+
     with open(safe_path, 'r', encoding='utf-8') as f:
-        preview = f.read(500) + ("..." if is_large else "")
+        preview = f.read(max_file_preview) + ("..." if is_large else "")
         
     return {
         "error": None,

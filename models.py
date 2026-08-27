@@ -10,6 +10,7 @@ class Conversation(Base):
     title = Column(String(255), nullable=False, default="New Chat Session")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     messages = relationship("Message", back_populates="conversation", cascade="all, delete-orphan")
+    
     files = relationship("UploadedFile", back_populates="conversation", cascade="all, delete-orphan")
 
 
@@ -33,7 +34,7 @@ class UploadedFile(Base):
     original_name = Column(String(255), nullable=False)
     safe_path = Column(String(512), nullable=False)
     file_size = Column(BigInteger, nullable=False)
-    size_category = Column(String(50), nullable=False)  # 'SMALL' , 'LARGE'
+    size_category = Column(String(50), nullable=False)  # 'SMALL' , 'LARGE' 
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     conversation = relationship("Conversation", back_populates="files")

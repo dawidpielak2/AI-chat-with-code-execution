@@ -1,6 +1,12 @@
 import docker
 import requests
-from config import DOCKER_IMAGE_NAME, DOCKER_MEM_LIMIT, EXECUTION_TIMEOUT_SECONDS
+import os
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path="config.env")
+DOCKER_IMAGE_NAME = os.getenv("DOCKER_IMAGE_NAME")
+DOCKER_MEM_LIMIT= os.getenv("DOCKER_MEM_LIMIT")
+EXECUTION_TIMEOUT_SECONDS= os.getenv("EXECUTION_TIMEOUT_SECONDS")
 
 client = docker.from_env()
 
@@ -28,7 +34,6 @@ def run_code_safely(user_code, mount_dir=None):
         )
         
         try:
-            # Uses the timeout from config.py
             container.wait(timeout=EXECUTION_TIMEOUT_SECONDS)
             output = container.logs().decode('utf-8').strip()
             return output

@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 
-DATABASE_URL = "mysql+pymysql://root@172.30.192.1:3306/guardian_db"
+DATABASE_URL = "mysql+pymysql://root:root@db:3306/guardian_db"
 
 engine = create_engine(
     DATABASE_URL, 
