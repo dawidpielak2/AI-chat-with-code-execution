@@ -20,6 +20,7 @@ The system delegates tasks across specialized components to ensure a clean separ
 ---
 ### Known Limitations
 *   **Hardware & Model Constraints:** The project relies on locally hosted LLMs (via Ollama). The utilized model have heavily constrained processing power, lower throughput, and strictly capped context windows. The 1000-character preview limit was explicitly engineered to prevent context overflow and memory exhaustion during local inference.
+**Target Development Environment:** The project was developed, tested, and fine-tuned on **Windows Subsystem for Linux (WSL 2)** with Docker Desktop integration. Out-of-the-box execution on bare-metal Linux distributions is currently experimental due to host-level permission boundaries regarding the Docker socket (`/var/run/docker.sock`) and differences in host gateway resolution.
 *   **Code Execution vs. Semantic Analysis:** The current architecture is a *Code Interpreter*, not a *Semantic Search* engine. The AI excels at statistical, structural, and mathematical analysis of files by generating Python scripts. However, it cannot perform deep semantic analysis (e.g., summarizing a 20-page story). A script attempting to read and print the entire document to standard output would immediately crash the model's limited context window.
 
 ## Quickstart & Usage
