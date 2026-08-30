@@ -10,7 +10,7 @@ The system delegates tasks across specialized components to ensure a clean separ
 *   **Scenario A: Standard Text Prompt**
     The user asks a general question. The Orchestrator routes the prompt directly to the LLM. The LLM generates a natural language response, and the Orchestrator returns it to the user. No code execution is triggered.
 *   **Scenario B: Complex Logic / Code Execution**
-    The user asks a math problem or logic puzzle. The LLM determines it needs computation and generates a Python script. The Orchestrator intercepts this code and spins up the Sandbox Executor. The code runs in isolation, and the execution output is returned to the LLM to format a final, accurate response for the user.
+    The user asks a math problem or logic puzzle. The LLM determines it needs computation and generates a Python script. The Orchestrator intercepts this code and spins up the Sandbox Executor. The system features an **auto-correction loop**: if the code fails, the Orchestrator captures the error logs and feeds them back to the LLM. The AI reads these logs and iteratively debugs and rewrites the script (up to a maximum of 3 attempts). Once executed successfully in isolation, the final output is returned to the LLM to formulate an accurate response for the user.
 *   **Scenario C: `.txt` File Upload**
     The user uploads a document. The Orchestrator saves the physical file to an ephemeral quarantine folder (destroyed upon system shutdown) and logs its metadata (path, session ID) in MariaDB. 
     *   The LLM is immediately provided with a text preview (e.g., the first 1000 characters) injected into the chat context. 
