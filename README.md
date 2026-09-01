@@ -1,3 +1,6 @@
+## Overview
+AI Chatbot app with integrated chat history and ability to run and generate python code in secure sandbox:  
+
 ## Architecture & Multi-Agent Data Flow
 The system delegates tasks across specialized components to ensure a clean separation of concerns. The flow adapts dynamically based on the user's input:
 

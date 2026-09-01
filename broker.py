@@ -30,7 +30,8 @@ def run_code_safely(user_code, mount_dir=None):
             network_disabled=True,
             mem_limit=DOCKER_MEM_LIMIT,
             volumes=volumes_config,
-            detach=True
+            detach=True,
+            remove=True
         )
         
         try:
