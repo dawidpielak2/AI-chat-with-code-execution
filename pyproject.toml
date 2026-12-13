@@ -1,7 +1,7 @@
 [project]
-name = "ai-sandbox"
+name = "ai-chat-with-code-execution"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI chat application with code execution powered by a stateless Ollama model"
 readme = "README.md"
 authors = [
     { name = "Dawid", email = "dawid.pielak2@gmial.com" }
@@ -19,9 +19,6 @@ dependencies = [
     "sqlalchemy>=2.0.52",
     "uvicorn>=0.52.4",
 ]
-
-[project.scripts]
-ai-sandbox = "ai_sandbox:main"
 
 [build-system]
 requires = ["uv_build>=0.12.7,<0.13.0"]

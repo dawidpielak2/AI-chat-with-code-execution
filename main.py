@@ -10,7 +10,7 @@ from database import get_db
 from router import orchestrator
 from file_manager import USR_FILE_DIR, process_uploaded_file
 
-app = FastAPI(title="Guardian AI - Backend API")
+app = FastAPI(title="AI Chat with Code Execution API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,7 +28,7 @@ class ChatRenameRequest(BaseModel):
 
 @app.get("/")
 def read_root():
-    return {"status": "Guardian AI server is running correctly!"}
+    return {"status": "AI Chat with Code Execution API is running."}
 
 @app.get("/api/chats")
 def get_all_chats(db: Session = Depends(get_db)):
