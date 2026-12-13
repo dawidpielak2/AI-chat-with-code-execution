@@ -34,8 +34,8 @@ The system delegates tasks across specialized components to ensure a clean separ
 
 ---
 ### Known Limitations
-*   **Hardware & Model Constraints:** The project relies on locally hosted LLMs (via Ollama). The utilized model have heavily constrained processing power, lower throughput, and strictly capped context windows. The 1000-character preview (by default) limit was explicitly engineered to prevent context overflow and memory exhaustion during local inference.
-**Target Development Environment:** The project was developed, tested, and fine-tuned on **Windows Subsystem for Linux (WSL 2)** with Docker Desktop integration. Out-of-the-box execution on bare-metal Linux distributions is currently experimental due to host-level permission boundaries regarding the Docker socket (`/var/run/docker.sock`) and differences in host gateway resolution.
+*   **Hardware & Model Constraints:** The project relies on locally hosted Ollama models, whose throughput and context windows depend on the selected model and available hardware. Uploaded-file previews are limited to 1,000 characters by default to keep prompts bounded.
+*   **Target Development Environment:** The project was developed and tested on **Windows Subsystem for Linux (WSL 2)** with Docker Desktop integration. Bare-metal Linux support has not been validated; Docker socket permissions and host-gateway behavior may differ.
 *   **Code Execution vs. Semantic Analysis:** The current architecture is a *Code Interpreter*, not a *Semantic Search* engine. The AI excels at statistical, structural, and mathematical analysis of files by generating Python scripts. However, it cannot perform deep semantic analysis (e.g., summarizing a 20-page story). A script attempting to read and print the entire document to standard output would immediately crash the model's limited context window.
 
 ## Quickstart & Usage
@@ -81,6 +81,10 @@ docker build -t ai-sandbox-image -f Dockerfile.sandbox .
 # Visit http://localhost:8000/docs in your browser
 ```
 
-On a new database volume, Compose creates the application database user from `.env`; the backend connects with that user instead of MariaDB root. If you already have a MariaDB volume, changing the values in `.env` does not change accounts in that existing database. Use the existing MariaDB root credentials to create the configured application user and grant it access to `DB_NAME` before restarting the backend. Do not delete the database volume unless you intentionally want to remove its data.
+On a new database volume, Compose creates the database and application user from `.env`; the backend connects with that user instead of MariaDB root. Existing volumes are not reinitialized: changing `DB_NAME` can make the app point to a different or empty database, and changing `DB_USER` or `DB_PASSWORD` does not update existing accounts. For an existing volume, keep values that match its current setup or use the existing MariaDB root credentials to provision the desired database and application user while preserving existing data. Do not delete the database volume unless you intentionally want to remove its data.
 
 The committed `.env.example` contains placeholders only. Keep real passwords in your local `.env`, which is ignored by Git. Do not reuse the example values or commit `.env`.
+
+### Container resource limits
+
+Compose limits the MariaDB and API containers to 1 CPU and 1 GB of memory each, and the Nginx frontend to 0.25 CPU and 128 MB of memory. Each temporary code-execution sandbox is limited to 0.5 CPU, 64 MB of memory, and the configured execution timeout. These are per-container ceilings, not reservations. Ollama runs on the host in this setup, so its resource use is not bounded by Docker Compose.

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "AI chat application with code execution powered by a stateless Ollama model"
 readme = "README.md"
 authors = [
-    { name = "Dawid", email = "dawid.pielak2@gmial.com" }
+    { name = "Dawid", email = "dawid.pielak2@gmail.com" }
 ]
 requires-python = ">=3.10"
 dependencies = [

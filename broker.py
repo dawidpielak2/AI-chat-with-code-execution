@@ -5,8 +5,9 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path="config.env")
 DOCKER_IMAGE_NAME = os.getenv("DOCKER_IMAGE_NAME")
-DOCKER_MEM_LIMIT= os.getenv("DOCKER_MEM_LIMIT")
-EXECUTION_TIMEOUT_SECONDS= os.getenv("EXECUTION_TIMEOUT_SECONDS")
+DOCKER_MEM_LIMIT = os.getenv("DOCKER_MEM_LIMIT")
+DOCKER_CPU_LIMIT = float(os.getenv("DOCKER_CPU_LIMIT", "0.5"))
+EXECUTION_TIMEOUT_SECONDS = os.getenv("EXECUTION_TIMEOUT_SECONDS")
 
 client = docker.from_env()
 
@@ -29,6 +30,7 @@ def run_code_safely(user_code, mount_dir=None):
             command=[user_code],
             network_disabled=True,
             mem_limit=DOCKER_MEM_LIMIT,
+            nano_cpus=int(DOCKER_CPU_LIMIT * 1_000_000_000),
             volumes=volumes_config,
             detach=True,
             remove=True
